@@ -1,31 +1,47 @@
 # MiningStarterProgram
 
-MiningStarterProgram is a C# Windows Forms utility that sets up an existing cryptocurrency miner to launch automatically when you sign in to Windows. It copies your mining files to a fixed folder and adds a shortcut to your account’s Startup folder.
+MiningStarterProgram is a Windows desktop utility for launching an existing cryptocurrency miner when you sign in. It copies the miner and its configuration to `C:\MiningPool\` and adds a per-user Startup shortcut that runs `StartMining.bat`.
 
-## Requirements
+[Download the beta release][download] · [Release details][release] · [Build from source](#build-from-source)
 
-- Windows with a compatible .NET Framework 4.x runtime. The project targets .NET Framework 4.5.
-- An existing miner folder and the launch command for your miner.
-- Write access to `C:\MiningPool\` and your Windows Startup folder.
+## Quick start
 
-## Getting started
+You’ll need Windows, a compatible .NET Framework 4.x runtime, and a working miner with its launch command. Your Windows account needs write access to `C:\MiningPool\` and its Startup folder.
 
-1. Open [`MiningStarterProgram.exe`](MiningStarterProgram.exe) from the repository.
+1. Download and open `MiningStarterProgram.exe` from the [beta release][release].
 2. Click **Select Your Mining Folder** and choose the folder containing your miner and its configuration.
-3. Click **Start Copy Progress**. The app copies the folder contents, including subfolders, to `C:\MiningPool\` and creates a `StartMining` shortcut in your Windows Startup folder. Files with the same relative path are overwritten.
-4. Click **Edit Mining .bat File** to open `C:\MiningPool\StartMining.bat` in Notepad. Add or review your miner’s launch command, then save it. Use absolute paths or set the working directory in the script if your miner relies on relative paths.
-5. Sign out and back in to verify that the miner starts with your Windows session.
+3. Click **Start Copy Progress** to copy the files and register the Startup shortcut.
+4. Click **Edit Mining .bat File** to open `StartMining.bat` in Notepad. Add or review your miner’s launch command, then save the file.
+5. Sign out and sign back in to verify that your miner starts automatically.
 
-If the selected folder already contains `StartMining.bat`, that file is copied into the destination. Otherwise, the app creates an empty script if one does not already exist.
+> [!IMPORTANT]
+> Running **Start Copy Progress** again overwrites matching files in `C:\MiningPool\`. If your source folder includes `StartMining.bat`, it replaces the destination script. Keep a copy of any local edits you want to retain.
 
-## Disable automatic startup
+## How startup works
 
-Press **Win + R**, enter `shell:startup`, and remove the `StartMining` shortcut. The copied files stay in `C:\MiningPool\`.
+| Item | Location or behavior |
+| --- | --- |
+| Mining files | The app copies the selected folder’s contents and subfolders into `C:\MiningPool\`. |
+| Launch script | `C:\MiningPool\StartMining.bat` holds your miner’s launch command. The app creates a blank script when neither the source nor the destination contains one. |
+| Startup shortcut | `StartMining.lnk` lives in your account’s Startup folder and points to `C:\MiningPool\StartMining.bat`. Windows runs the shortcut when you sign in to that account. |
+
+If the miner fails to start, run the batch file manually to check the command and its output. Use absolute paths or set the working directory in the script if the miner expects files at relative paths.
+
+### Disable automatic startup
+
+Press **Win + R**, enter `shell:startup`, and delete `StartMining.lnk`. The copied miner and script remain in `C:\MiningPool\`.
 
 ## Build from source
 
-On Windows, open [`sourcefile/MiningStarterProgram.sln`](sourcefile/MiningStarterProgram.sln) in Visual Studio with .NET desktop tooling and access to the .NET Framework 4.5 reference assemblies. Select **Release**, then choose **Build > Build Solution**. The executable is written to `sourcefile\MiningStarterProgram\bin\Release\`.
+The application uses C# and Windows Forms and targets **.NET Framework 4.5**. Build it on Windows using Visual Studio with .NET desktop tooling and the .NET Framework 4.5 reference assemblies.
+
+1. Clone the repository and open [`sourcefile/MiningStarterProgram.sln`](sourcefile/MiningStarterProgram.sln).
+2. Select the **Release** configuration and choose **Build > Build Solution**.
+3. Find `MiningStarterProgram.exe` in `sourcefile\MiningStarterProgram\bin\Release\`.
 
 ## License
 
 MiningStarterProgram is distributed under the [GNU General Public License v3.0](COPYING.txt).
+
+[download]: https://github.com/berksemerci/MiningStarterProgram/releases/download/v210515.615-beta/MiningStarterProgram.exe
+[release]: https://github.com/berksemerci/MiningStarterProgram/releases/tag/v210515.615-beta
